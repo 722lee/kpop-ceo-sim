@@ -153,6 +153,12 @@
   .gate-save-warning{margin:12px 0 0;padding:12px 14px;border:1.5px solid var(--warn);border-radius:13px;color:var(--warn);font-size:13.5px;font-weight:700;line-height:1.65;text-align:left;background:color-mix(in srgb,var(--warn) 10%,transparent)}
   /* 經紀人模式開局：身分／難度選擇與隨機 roster 摘要卡 */
   .gate-options.roles{grid-template-columns:1fr 1fr}
+  .gate-option.is-coming-soon{grid-column:1/-1;cursor:not-allowed;border-style:dashed;margin-top:8px;opacity:1}
+  .gate-option.is-coming-soon b{color:var(--muted);padding-right:170px}
+  .gate-option .gate-soon-badge{position:absolute;top:-12px;right:12px;z-index:2;display:inline-block;
+    padding:5px 13px;border-radius:999px;background:linear-gradient(135deg,var(--warn),#f59e0b);
+    color:#2a1503;font-size:13px;font-weight:900;letter-spacing:.03em;line-height:1.35;white-space:nowrap;
+    transform:rotate(2deg);box-shadow:0 6px 18px rgba(251,191,36,.45),0 0 0 2px var(--surface)}
   .gate-options.manager-difficulty{grid-template-columns:repeat(3,1fr)}
   .manager-summary{margin-top:12px;padding:14px;border:1px solid rgba(255,105,180,.45);
     border-radius:16px;background:linear-gradient(160deg,rgba(255,46,136,.12),rgba(13,7,20,.55))}
@@ -4171,6 +4177,20 @@ Object.assign(I18N["ko-KR"], {
   "role.snapshotManager":"{name} · {company} · {diff}",
   "role.foundedTitleCeo":"회사 설립","role.foundedCeo":"CEO {name}가 「{company}」를 설립해 경영을 시작했습니다.",
   "role.foundedTitleManager":"매니저 취임","role.foundedManager":"매니저 {name}가 {groups}를 인수해 현장 경영을 시작했습니다."});
+/* 私生飯（開發中預告，四語系）：起始頁第三個身分按鈕，尚未開放選擇；
+   「開發中，2027年登場」做成按鈕右上角醒目標籤，按鈕內附簡單註解 */
+Object.assign(I18N["zh-TW"], {
+  "manager.roleSasaeng":"私生飯","manager.roleSasaengSoon":"開發中，2027年登場",
+  "manager.roleSasaengDesc":"搜集行程與真假瓜、轉賣或控管輿論，扛警戒與法律反噬（虛構反面教材模擬，嚴厲反對跟蹤、偷拍或侵擾隱私等私生行為）"});
+Object.assign(I18N["zh-CN"], {
+  "manager.roleSasaeng":"私生饭","manager.roleSasaengSoon":"开发中，2027年登场",
+  "manager.roleSasaengDesc":"搜集行程与真假瓜、转卖或控管舆论，扛警戒与法律反噬（虚构反面教材模拟，严厉反对跟踪、偷拍或侵扰隐私等私生行为）"});
+Object.assign(I18N["ja-JP"], {
+  "manager.roleSasaeng":"サセン","manager.roleSasaengSoon":"開発中、2027年登場",
+  "manager.roleSasaengDesc":"スケジュールと真偽不明の噂を集め、転売や世論操作をし、警戒と法的反動を背負う（フィクションの反面教師シミュレーション。ストーキング、盗撮、プライバシー侵害などのサセン行為に断固反対）"});
+Object.assign(I18N["ko-KR"], {
+  "manager.roleSasaeng":"사생팬","manager.roleSasaengSoon":"개발 중, 2027년 등장",
+  "manager.roleSasaengDesc":"일정과 진위 미상의 소문을 수집하고, 되팔거나 여론을 통제하며, 경계와 법적 역풍을 감수한다（허구의 반면교사 시뮬레이션. 스토킹, 몰래 촬영, 사생활 침해 등 사생 행위를 강력히 반대）"});
 /* 經紀人隨機公司名文案（四語系）：預覽欄標籤／提示／重新抽名 */
 Object.assign(I18N["zh-TW"], {
   "manager.agencyNameLabel":"所屬公司名稱",
@@ -46187,13 +46207,19 @@ function renderCompanyGate(){
   if (roleOptions){
     $("#gateRoleLabel").textContent = tt("manager.roleLabel");
     roleOptions.innerHTML = [
-      ["ceo", tt("manager.roleCeo"), tt("manager.roleCeoDesc")],
-      ["manager", tt("manager.roleManager"), tt("manager.roleManagerDesc")]
-    ].map(([key,label,desc]) =>
-      '<button class="gate-option" data-action="gate-role" data-role="' + key +
-      '" type="button" aria-pressed="' + (ui.gate.roleMode === key) + '">' +
-      '<span class="check">' + (ui.gate.roleMode === key ? "✓" : "") + '</span>' +
-      '<b>' + esc(label) + '</b><span>' + esc(desc) + '</span></button>').join("");
+      ["ceo", tt("manager.roleCeo"), tt("manager.roleCeoDesc"), false],
+      ["manager", tt("manager.roleManager"), tt("manager.roleManagerDesc"), false],
+      /* 私生飯：開發中預告，2027 年登場前停用不可選 */
+      ["sasaeng", tt("manager.roleSasaeng"), tt("manager.roleSasaengDesc"), true]
+    ].map(([key,label,desc,soon]) => soon
+      ? '<button class="gate-option is-coming-soon" data-action="gate-role" data-role="' + key +
+        '" type="button" disabled aria-disabled="true" aria-pressed="false">' +
+        '<span class="gate-soon-badge">' + esc(tt("manager.roleSasaengSoon")) + '</span>' +
+        '<b>' + esc(label) + '</b><span>' + esc(desc) + '</span></button>'
+      : '<button class="gate-option" data-action="gate-role" data-role="' + key +
+        '" type="button" aria-pressed="' + (ui.gate.roleMode === key) + '">' +
+        '<span class="check">' + (ui.gate.roleMode === key ? "✓" : "") + '</span>' +
+        '<b>' + esc(label) + '</b><span>' + esc(desc) + '</span></button>').join("");
   }
   const managerField = $("#gateManagerField");
   if (managerField){
@@ -46958,6 +46984,7 @@ document.addEventListener("click", e => {
       break;
     }
     case "gate-role":
+      if (btn.dataset.role === "sasaeng") break; /* 開發中，2027 年登場 */
       ui.gate.roleMode = btn.dataset.role === "manager" ? "manager" : "ceo";
       if (ui.gate.roleMode === "manager" &&
           (!Array.isArray(ui.gate.managerRoster) ||
