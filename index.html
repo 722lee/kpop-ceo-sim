@@ -1063,33 +1063,6 @@
   .ann-item--featured{margin-top:10px;border-color:var(--accent,#c084fc);background:var(--accent-soft,var(--surface-2))}
   .ann-item .ann-badge{position:absolute;top:-10px;right:12px;z-index:1;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f43f5e,#dc2626);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;line-height:1.5;opacity:1;box-shadow:0 4px 12px rgba(220,38,38,.45)}
 
-  /* ---------- 玩家評分（方案 2：遊戲內評分＋一鍵寄信） ---------- */
-  .rate-invite{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
-  .rate-invite p{margin:0;font-size:13px;line-height:1.6}
-  .rate-invite .btn{flex:none}
-  .rate-stars{display:flex;justify-content:center;gap:4px;padding:10px 0 2px}
-  .rate-star{font-size:40px;line-height:1;padding:2px 4px;border:0;background:none;cursor:pointer;color:var(--muted);opacity:.45;transition:transform .15s ease,color .15s ease,opacity .15s ease}
-  .rate-star.on{color:#fbbf24;opacity:1}
-  .rate-star.pop{animation:rate-pop .38s ease}
-  @keyframes rate-pop{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-10deg)}100%{transform:scale(1)}}
-  .rate-score{text-align:center;margin:4px 0 10px;font-size:14px;font-weight:800;color:var(--accent,#c084fc);min-height:20px}
-  .rate-label{display:block;font-size:13px;font-weight:700;margin:6px 0 6px}
-  .rate-input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:inherit;font:inherit;font-size:14px;line-height:1.6;resize:vertical}
-  .rate-info{margin-top:12px}
-  .rate-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
-  .rate-again{margin:0 0 4px;font-size:13px;line-height:1.6;color:var(--accent,#c084fc);font-weight:700}
-  .rate-thanks-stars{text-align:center;font-size:34px;letter-spacing:.2em;color:#fbbf24;padding:10px 0 4px}
-  @media (prefers-reduced-motion: reduce){ .rate-star.pop{animation:none} }
-
-  /* ---------- 下次更新模式投票（比照評分方案 2：寄信收集統計） ---------- */
-  .vote-cards{display:grid;gap:10px;margin:4px 0 6px}
-  .vote-card{display:block;width:100%;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2);color:inherit;cursor:pointer;transition:border-color .15s,background .15s}
-  .vote-card b{display:block;font-size:16px;font-weight:900;line-height:1.4}
-  .vote-card span{display:block;margin-top:4px;font-size:13px;line-height:1.65;color:var(--muted)}
-  .vote-card:hover{border-color:var(--accent,#c084fc)}
-  .vote-card[aria-pressed="true"]{border-color:var(--accent,#c084fc);background:var(--accent-soft,var(--surface-2))}
-  .vote-card[aria-pressed="true"] b::after{content:" ✓";color:var(--accent,#c084fc)}
-
   /* ---------- Phase 2：回歸 / 榜單 ---------- */
   .status-line{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 16px;
@@ -2721,10 +2694,6 @@ document.body.dataset.uiMode=m;})();</script>
   <button class="footer-about" data-action="open-about" type="button">關於</button>
   <span aria-hidden="true">·</span>
   <button class="footer-about" data-action="open-feedback" type="button">玩家回饋</button>
-  <span aria-hidden="true">·</span>
-  <button class="footer-about" id="footerRateBtn" data-action="open-rating" type="button">評分</button>
-  <span aria-hidden="true">·</span>
-  <button class="footer-about" id="footerVoteBtn" data-action="open-vote" type="button">投票</button>
 </footer>
 
 
@@ -2958,40 +2927,7 @@ Object.assign(I18N["zh-TW"], {
   "gf.milestone.domeLine":"Lv.4 Dome 場館規模 35,000+ 席",
   "footer.feedback":"玩家回饋",
   "feedback.sub":"有建議、平衡想法或遇到問題，歡迎寄信給作者，附上版本與發生情境會更容易處理。",
-  "feedback.subject":"《K-pop 娛樂公司模擬器》v6.0 玩家回饋",
-  "footer.rate":"評分",
-  "rate.title":"給這款遊戲評分",
-  "rate.sub":"玩得開心嗎？選好星星、寫一句話（可留空），送出時會打開你的信箱，把評分寄給作者。",
-  "rate.pick":"點一下星星評分",
-  "rate.starAria":"{n} 星",
-  "rate.scoreText":"{n}／5 星",
-  "rate.commentLabel":"一句話心得（可留空）",
-  "rate.commentPh":"例如：安可應援好好玩！",
-  "rate.infoMode":"遊玩模式",
-  "rate.infoWeek":"遊玩週數",
-  "rate.infoVersion":"遊戲版本",
-  "rate.weekText":"第 {week} 週",
-  "rate.notStarted":"尚未開始",
-  "rate.infoNote":"模式與週數會附在信裡，讓作者知道你玩到哪；不會附上存檔或個人資料。",
-  "rate.send":"送出評分",
-  "rate.copy":"複製評分內容",
-  "rate.needStars":"請先點星星選一個評分",
-  "rate.copied":"評分內容已複製，貼到任何地方都能傳給作者",
-  "rate.copyFail":"複製失敗，請再試一次",
-  "rate.mailOpened":"已開啟信箱，記得按送出喔！",
-  "rate.thanksTitle":"謝謝你的評分！",
-  "rate.thanksSub":"你的評分會寄到作者信箱，謝謝你陪這款遊戲一起成長。",
-  "rate.againNote":"你已經評過分了，謝謝你！想再評一次也沒問題。",
-  "rate.entryDone":"已評分 ★ 謝謝你",
-  "rate.invite":"玩得如何？花 10 秒給個評分，作者會很開心。",
-  "rate.inviteBtn":"給遊戲評分",
-  "rate.subject":"玩家評分 {stars} {n}/5",
-  "rate.bodyStars":"評分：{stars}（{n}／5 星）",
-  "rate.bodyComment":"心得：{text}",
-  "rate.bodyNoComment":"心得：（未填寫）",
-  "rate.bodyMode":"遊玩模式：{mode}",
-  "rate.bodyWeek":"遊玩週數：第 {week} 週",
-  "rate.bodyVersion":"遊戲版本：{version}"
+  "feedback.subject":"《K-pop 娛樂公司模擬器》v6.0 玩家回饋"
 });
 Object.assign(I18N["zh-CN"], {
   "gf.sound":"音效","gf.motion":"精简动画","gf.on":"开","gf.off":"关",
@@ -3032,40 +2968,7 @@ Object.assign(I18N["zh-CN"], {
   "gf.milestone.domeLine":"Lv.4 Dome 场馆规模 35,000+ 席",
   "footer.feedback":"玩家反馈",
   "feedback.sub":"有建议、平衡想法或遇到问题，欢迎寄信给作者，附上版本与发生情境会更容易处理。",
-  "feedback.subject":"《K-pop 娱乐公司模拟器》v6.0 玩家反馈",
-  "footer.rate":"评分",
-  "rate.title":"给这款游戏评分",
-  "rate.sub":"玩得开心吗？选好星星、写一句话（可留空），送出时会打开你的邮箱，把评分寄给作者。",
-  "rate.pick":"点一下星星评分",
-  "rate.starAria":"{n} 星",
-  "rate.scoreText":"{n}／5 星",
-  "rate.commentLabel":"一句话心得（可留空）",
-  "rate.commentPh":"例如：安可应援好好玩！",
-  "rate.infoMode":"游玩模式",
-  "rate.infoWeek":"游玩周数",
-  "rate.infoVersion":"游戏版本",
-  "rate.weekText":"第 {week} 周",
-  "rate.notStarted":"尚未开始",
-  "rate.infoNote":"模式与周数会附在信里，让作者知道你玩到哪；不会附上存档或个人资料。",
-  "rate.send":"送出评分",
-  "rate.copy":"复制评分内容",
-  "rate.needStars":"请先点星星选一个评分",
-  "rate.copied":"评分内容已复制，贴到任何地方都能传给作者",
-  "rate.copyFail":"复制失败，请再试一次",
-  "rate.mailOpened":"已打开邮箱，记得按送出喔！",
-  "rate.thanksTitle":"谢谢你的评分！",
-  "rate.thanksSub":"你的评分会寄到作者邮箱，谢谢你陪这款游戏一起成长。",
-  "rate.againNote":"你已经评过分了，谢谢你！想再评一次也没问题。",
-  "rate.entryDone":"已评分 ★ 谢谢你",
-  "rate.invite":"玩得如何？花 10 秒给个评分，作者会很开心。",
-  "rate.inviteBtn":"给游戏评分",
-  "rate.subject":"玩家评分 {stars} {n}/5",
-  "rate.bodyStars":"评分：{stars}（{n}／5 星）",
-  "rate.bodyComment":"心得：{text}",
-  "rate.bodyNoComment":"心得：（未填写）",
-  "rate.bodyMode":"游玩模式：{mode}",
-  "rate.bodyWeek":"游玩周数：第 {week} 周",
-  "rate.bodyVersion":"游戏版本：{version}"
+  "feedback.subject":"《K-pop 娱乐公司模拟器》v6.0 玩家反馈"
 });
 Object.assign(I18N["ja-JP"], {
   "gf.sound":"サウンド","gf.motion":"簡易アニメ","gf.on":"オン","gf.off":"オフ",
@@ -3107,40 +3010,7 @@ Object.assign(I18N["ja-JP"], {
   "gf.milestone.domeLine":"Lv.4 Dome 規模 35,000+ 席",
   "footer.feedback":"フィードバック",
   "feedback.sub":"ご意見・バランス案・不具合報告は作者へメールでお寄せください。バージョンと状況を添えると対応しやすくなります。",
-  "feedback.subject":"『K-pop 事務所シミュレーター』v6.0 フィードバック",
-  "footer.rate":"評価する",
-  "rate.title":"このゲームを評価",
-  "rate.sub":"楽しめましたか？星を選んで一言（空欄でもOK）を書くと、送信時にメールアプリが開き、評価が作者に届きます。",
-  "rate.pick":"星をタップして評価",
-  "rate.starAria":"{n}つ星",
-  "rate.scoreText":"{n}／5 星",
-  "rate.commentLabel":"一言感想（空欄OK）",
-  "rate.commentPh":"例：アンコールの応援が最高！",
-  "rate.infoMode":"プレイモード",
-  "rate.infoWeek":"プレイ週数",
-  "rate.infoVersion":"ゲームバージョン",
-  "rate.weekText":"第{week}週",
-  "rate.notStarted":"まだ開始していません",
-  "rate.infoNote":"モードと週数はメールに添えられ、作者が進み具合を把握できます。セーブデータや個人情報は含まれません。",
-  "rate.send":"評価を送る",
-  "rate.copy":"評価内容をコピー",
-  "rate.needStars":"まず星をタップして評価を選んでください",
-  "rate.copied":"評価内容をコピーしました。どこに貼っても作者に届けられます",
-  "rate.copyFail":"コピーに失敗しました。もう一度お試しください",
-  "rate.mailOpened":"メールアプリを開きました。送信ボタンを押してくださいね！",
-  "rate.thanksTitle":"評価ありがとうございます！",
-  "rate.thanksSub":"評価は作者のメールに届きます。このゲームと一緒に成長してくれてありがとう。",
-  "rate.againNote":"すでに評価済みです。ありがとうございます！もう一度評価しても大丈夫です。",
-  "rate.entryDone":"評価済み ★ ありがとう",
-  "rate.invite":"楽しめましたか？10秒で評価できて、作者の励みになります。",
-  "rate.inviteBtn":"ゲームを評価",
-  "rate.subject":"プレイヤー評価 {stars} {n}/5",
-  "rate.bodyStars":"評価：{stars}（{n}／5）",
-  "rate.bodyComment":"感想：{text}",
-  "rate.bodyNoComment":"感想：（未記入）",
-  "rate.bodyMode":"プレイモード：{mode}",
-  "rate.bodyWeek":"プレイ週数：第{week}週",
-  "rate.bodyVersion":"ゲームバージョン：{version}"
+  "feedback.subject":"『K-pop 事務所シミュレーター』v6.0 フィードバック"
 });
 Object.assign(I18N["ko-KR"], {
   "gf.sound":"효과음","gf.motion":"간소 애니메이션","gf.on":"켜짐","gf.off":"꺼짐",
@@ -3182,197 +3052,7 @@ Object.assign(I18N["ko-KR"], {
   "gf.milestone.domeLine":"Lv.4 Dome 규모 35,000+석",
   "footer.feedback":"플레이어 피드백",
   "feedback.sub":"제안·밸런스 의견·문제가 있으면 작가에게 메일을 보내 주세요. 버전과 상황을 함께 적으면 처리가 쉬워집니다.",
-  "feedback.subject":"《K-pop 엔터테인먼트 회사 시뮬레이터》v6.0 플레이어 피드백",
-  "footer.rate":"평가하기",
-  "rate.title":"이 게임 평가하기",
-  "rate.sub":"재미있게 플레이하셨나요? 별을 고르고 한마디(비워 둬도 돼요)를 남기면, 보낼 때 메일 앱이 열려 평가가 작가에게 전달돼요.",
-  "rate.pick":"별을 눌러 평가해 주세요",
-  "rate.starAria":"별 {n}개",
-  "rate.scoreText":"{n}／5 점",
-  "rate.commentLabel":"한마디 소감 (비워 둬도 돼요)",
-  "rate.commentPh":"예: 앵콜 응원이 너무 재밌어요!",
-  "rate.infoMode":"플레이 모드",
-  "rate.infoWeek":"플레이 주차",
-  "rate.infoVersion":"게임 버전",
-  "rate.weekText":"{week}주차",
-  "rate.notStarted":"아직 시작 전",
-  "rate.infoNote":"모드와 주차는 메일에 함께 담겨 작가가 진행 상황을 알 수 있어요. 저장 데이터나 개인 정보는 포함되지 않습니다.",
-  "rate.send":"평가 보내기",
-  "rate.copy":"평가 내용 복사",
-  "rate.needStars":"먼저 별을 눌러 평가를 선택해 주세요",
-  "rate.copied":"평가 내용을 복사했어요. 어디에 붙여넣어도 작가에게 전할 수 있어요",
-  "rate.copyFail":"복사에 실패했어요. 다시 시도해 주세요",
-  "rate.mailOpened":"메일 앱을 열었어요. 보내기 버튼을 꼭 눌러 주세요!",
-  "rate.thanksTitle":"평가해 주셔서 감사합니다!",
-  "rate.thanksSub":"평가는 작가 메일로 전달돼요. 이 게임과 함께해 주셔서 감사합니다.",
-  "rate.againNote":"이미 평가하셨어요. 감사합니다! 다시 평가해도 괜찮아요.",
-  "rate.entryDone":"평가 완료 ★ 감사합니다",
-  "rate.invite":"재미있으셨나요? 10초면 평가할 수 있고, 작가에게 큰 힘이 돼요.",
-  "rate.inviteBtn":"게임 평가하기",
-  "rate.subject":"플레이어 평가 {stars} {n}/5",
-  "rate.bodyStars":"평가: {stars} ({n}/5점)",
-  "rate.bodyComment":"소감: {text}",
-  "rate.bodyNoComment":"소감: (작성 안 함)",
-  "rate.bodyMode":"플레이 모드: {mode}",
-  "rate.bodyWeek":"플레이 주차: {week}주차",
-  "rate.bodyVersion":"게임 버전: {version}"
-});
-/* 下次更新模式投票文案（四語系）：入口／三個候選模式／寄信主旨與內文／改票與統計說明 */
-Object.assign(I18N["zh-TW"], {
-  "footer.vote":"投票",
-  "vote.entry":"投票",
-  "vote.title":"投下次更新模式",
-  "vote.sub":"下一個新模式由你決定！選一個最想玩的，送出時會打開你的信箱，把這一票寄給作者統計。",
-  "vote.pick":"請點選一個模式",
-  "vote.o1.name":"練習生",
-  "vote.o1.desc":"從零逆襲拼出道；在練實力、防傷病、討好評審與搶 C 位間取捨，正向熱血、接受度最高。",
-  "vote.o2.name":"偶像藝人",
-  "vote.o2.desc":"舞台第一人稱；平衡公司抽成、體力健康與口碑，抉擇接通告、Solo 時機與續約／跳槽。",
-  "vote.o3.name":"製作人",
-  "vote.o3.desc":"幕後選曲控盤；在安全口水歌與前衛概念間下注，同時應付預算、高層干預及與競爭對手撞期。",
-  "vote.commentLabel":"一句話拉票／建議（可留空）",
-  "vote.commentPh":"例如：想看搶 C 位的修羅場！",
-  "vote.tallyNote":"票數由作者在信箱彙整統計，遊戲內不會顯示假的全體百分比；你的遊玩模式與週數會附在信裡，不會附上存檔或個人資料。",
-  "vote.send":"送出投票",
-  "vote.copy":"複製投票內容",
-  "vote.needPick":"請先點選一個模式再送出",
-  "vote.copied":"投票內容已複製，貼到任何地方都能傳給作者",
-  "vote.copyFail":"複製失敗，請再試一次",
-  "vote.mailOpened":"已開啟信箱，記得按送出，這一票才算數喔！",
-  "vote.thanksTitle":"投票完成，謝謝你！",
-  "vote.thanksSub":"你投給了「{mode}」，這一票會寄到作者信箱彙整統計。",
-  "vote.thanksSubChange":"已改投「{mode}」，以這封最新的一票為準，謝謝你！",
-  "vote.againNote":"你已經投過「{mode}」了。想改投也沒問題：再送出一封會註明改票，以最新一封為準。",
-  "vote.entryDone":"已投票：{mode}模式",
-  "vote.invite":"下次更新要做哪個新模式？練習生、偶像藝人還是製作人，投一票決定！",
-  "vote.inviteBtn":"投下次更新模式",
-  "vote.fromRate":"順便投一票：下次更新要做哪個新模式？",
-  "vote.subject":"下次更新投票：{mode}",
-  "vote.subjectChange":"下次更新投票（改票）：{mode}",
-  "vote.bodyChoice":"我投給：{mode}模式",
-  "vote.bodyChange":"※ 這是改票，請以這一封為準，上一票作廢。",
-  "vote.bodyComment":"一句話：{text}",
-  "vote.bodyNoComment":"一句話：（未填寫）",
-  "vote.bodyMode":"遊玩模式：{mode}",
-  "vote.bodyWeek":"遊玩週數：第 {week} 週",
-  "vote.bodyVersion":"遊戲版本：{version}"
-});
-Object.assign(I18N["zh-CN"], {
-  "footer.vote":"投票",
-  "vote.entry":"投票",
-  "vote.title":"投下次更新模式",
-  "vote.sub":"下一个新模式由你决定！选一个最想玩的，送出时会打开你的邮箱，把这一票寄给作者统计。",
-  "vote.pick":"请点选一个模式",
-  "vote.o1.name":"练习生",
-  "vote.o1.desc":"从零逆袭拼出道；在练实力、防伤病、讨好评审与抢 C 位间取舍，正向热血、接受度最高。",
-  "vote.o2.name":"偶像艺人",
-  "vote.o2.desc":"舞台第一人称；平衡公司抽成、体力健康与口碑，抉择接通告、Solo 时机与续约／跳槽。",
-  "vote.o3.name":"制作人",
-  "vote.o3.desc":"幕后选曲控盘；在安全口水歌与前卫概念间下注，同时应付预算、高层干预及与竞争对手撞期。",
-  "vote.commentLabel":"一句话拉票／建议（可留空）",
-  "vote.commentPh":"例如：想看抢 C 位的修罗场！",
-  "vote.tallyNote":"票数由作者在邮箱汇总统计，游戏内不会显示假的全体百分比；你的游玩模式与周数会附在信里，不会附上存档或个人资料。",
-  "vote.send":"送出投票",
-  "vote.copy":"复制投票内容",
-  "vote.needPick":"请先点选一个模式再送出",
-  "vote.copied":"投票内容已复制，贴到任何地方都能传给作者",
-  "vote.copyFail":"复制失败，请再试一次",
-  "vote.mailOpened":"已打开邮箱，记得按送出，这一票才算数喔！",
-  "vote.thanksTitle":"投票完成，谢谢你！",
-  "vote.thanksSub":"你投给了「{mode}」，这一票会寄到作者邮箱汇总统计。",
-  "vote.thanksSubChange":"已改投「{mode}」，以这封最新的一票为准，谢谢你！",
-  "vote.againNote":"你已经投过「{mode}」了。想改投也没问题：再送出一封会注明改票，以最新一封为准。",
-  "vote.entryDone":"已投票：{mode}模式",
-  "vote.invite":"下次更新要做哪个新模式？练习生、偶像艺人还是制作人，投一票决定！",
-  "vote.inviteBtn":"投下次更新模式",
-  "vote.fromRate":"顺便投一票：下次更新要做哪个新模式？",
-  "vote.subject":"下次更新投票：{mode}",
-  "vote.subjectChange":"下次更新投票（改票）：{mode}",
-  "vote.bodyChoice":"我投给：{mode}模式",
-  "vote.bodyChange":"※ 这是改票，请以这一封为准，上一票作废。",
-  "vote.bodyComment":"一句话：{text}",
-  "vote.bodyNoComment":"一句话：（未填写）",
-  "vote.bodyMode":"游玩模式：{mode}",
-  "vote.bodyWeek":"游玩周数：第 {week} 周",
-  "vote.bodyVersion":"游戏版本：{version}"
-});
-Object.assign(I18N["ja-JP"], {
-  "footer.vote":"投票",
-  "vote.entry":"投票",
-  "vote.title":"次のアップデートモードに投票",
-  "vote.sub":"次の新モードはあなたの一票で決まります！一番遊びたいモードを選ぶと、送信時にメールアプリが開き、作者に票が届きます。",
-  "vote.pick":"モードを1つ選んでください",
-  "vote.o1.name":"練習生",
-  "vote.o1.desc":"ゼロからデビューを目指す逆転劇。実力を鍛え、ケガを防ぎ、審査員にアピールしてセンターを奪い合う。ポジティブで熱く、受け入れられやすさNo.1。",
-  "vote.o2.name":"アイドル本人",
-  "vote.o2.desc":"ステージ一人称視点。事務所の取り分・体力と健康・評判のバランスを取りながら、仕事を受けるか、ソロのタイミング、再契約か移籍かを選ぶ。",
-  "vote.o3.name":"プロデューサー",
-  "vote.o3.desc":"裏側で選曲を仕切る。安全なキャッチー路線と前衛的なコンセプトに賭けながら、予算・上層部の介入・ライバルとのリリース被りに対処する。",
-  "vote.commentLabel":"一言アピール／提案（空欄OK）",
-  "vote.commentPh":"例：センター争いの修羅場が見たい！",
-  "vote.tallyNote":"票数は作者がメールボックスで集計します。ゲーム内に偽の全体パーセントは表示しません。プレイモードと週数はメールに添えられますが、セーブデータや個人情報は含まれません。",
-  "vote.send":"投票を送る",
-  "vote.copy":"投票内容をコピー",
-  "vote.needPick":"まずモードを1つ選んでください",
-  "vote.copied":"投票内容をコピーしました。どこに貼っても作者に届けられます",
-  "vote.copyFail":"コピーに失敗しました。もう一度お試しください",
-  "vote.mailOpened":"メールアプリを開きました。送信ボタンを押して初めて一票になります！",
-  "vote.thanksTitle":"投票ありがとうございます！",
-  "vote.thanksSub":"「{mode}」に投票しました。この票は作者のメールに届いて集計されます。",
-  "vote.thanksSubChange":"「{mode}」に変更しました。最新のこの一票が有効です。ありがとうございます！",
-  "vote.againNote":"すでに「{mode}」に投票済みです。変更もOK：もう一度送ると変更票として扱われ、最新の一票が有効になります。",
-  "vote.entryDone":"投票済み：{mode}モード",
-  "vote.invite":"次のアップデートはどの新モード？練習生・アイドル本人・プロデューサー、一票で決めよう！",
-  "vote.inviteBtn":"次回モードに投票",
-  "vote.fromRate":"ついでに一票：次のアップデートはどの新モードがいい？",
-  "vote.subject":"次回アップデート投票：{mode}",
-  "vote.subjectChange":"次回アップデート投票（変更票）：{mode}",
-  "vote.bodyChoice":"投票先：{mode}モード",
-  "vote.bodyChange":"※ これは変更票です。この票を有効とし、前の票は無効にしてください。",
-  "vote.bodyComment":"一言：{text}",
-  "vote.bodyNoComment":"一言：（未記入）",
-  "vote.bodyMode":"プレイモード：{mode}",
-  "vote.bodyWeek":"プレイ週数：第{week}週",
-  "vote.bodyVersion":"ゲームバージョン：{version}"
-});
-Object.assign(I18N["ko-KR"], {
-  "footer.vote":"투표하기",
-  "vote.entry":"투표하기",
-  "vote.title":"다음 업데이트 모드에 투표",
-  "vote.sub":"다음 새 모드는 당신의 한 표로 정해져요! 가장 플레이하고 싶은 모드를 고르면, 보낼 때 메일 앱이 열려 작가에게 표가 전달돼요.",
-  "vote.pick":"모드를 하나 선택해 주세요",
-  "vote.o1.name":"연습생",
-  "vote.o1.desc":"맨바닥에서 데뷔를 노리는 역전극. 실력을 키우고 부상을 막고 심사위원에게 어필하며 센터를 두고 경쟁하는, 긍정적이고 뜨거운 전개로 호응도가 가장 높아요.",
-  "vote.o2.name":"아이돌 본인",
-  "vote.o2.desc":"무대 1인칭 시점. 회사 수수료, 체력과 건강, 평판의 균형을 잡으며 스케줄 선택, 솔로 타이밍, 재계약과 이적을 결정해요.",
-  "vote.o3.name":"프로듀서",
-  "vote.o3.desc":"무대 뒤에서 선곡을 총괄해요. 안전한 대중곡과 전위적인 콘셉트 사이에서 베팅하며 예산, 윗선의 간섭, 경쟁자와의 컴백 겹침에 대처해요.",
-  "vote.commentLabel":"한마디 어필/제안 (비워 둬도 돼요)",
-  "vote.commentPh":"예: 센터 경쟁 수라장이 보고 싶어요!",
-  "vote.tallyNote":"표수는 작가가 메일함에서 모아 집계해요. 게임 안에 가짜 전체 비율은 표시하지 않습니다. 모드와 주차는 메일에 함께 담기지만 저장 데이터나 개인 정보는 포함되지 않아요.",
-  "vote.send":"투표 보내기",
-  "vote.copy":"투표 내용 복사",
-  "vote.needPick":"먼저 모드를 하나 선택해 주세요",
-  "vote.copied":"투표 내용을 복사했어요. 어디에 붙여넣어도 작가에게 전할 수 있어요",
-  "vote.copyFail":"복사에 실패했어요. 다시 시도해 주세요",
-  "vote.mailOpened":"메일 앱을 열었어요. 보내기 버튼을 눌러야 한 표로 인정돼요!",
-  "vote.thanksTitle":"투표해 주셔서 감사합니다!",
-  "vote.thanksSub":"「{mode}」에 투표했어요. 이 표는 작가 메일로 전달되어 집계돼요.",
-  "vote.thanksSubChange":"「{mode}」(으)로 변경했어요. 가장 최근의 이 표가 유효합니다. 감사합니다!",
-  "vote.againNote":"이미 「{mode}」에 투표하셨어요. 바꾸셔도 괜찮아요: 다시 보내면 변경표로 표시되고 가장 최근 표가 유효해요.",
-  "vote.entryDone":"투표 완료: {mode} 모드",
-  "vote.invite":"다음 업데이트는 어떤 새 모드? 연습생, 아이돌 본인, 프로듀서 중 한 표로 정해 보세요!",
-  "vote.inviteBtn":"다음 모드에 투표",
-  "vote.fromRate":"김에 한 표 더: 다음 업데이트는 어떤 새 모드가 좋을까요?",
-  "vote.subject":"다음 업데이트 투표: {mode}",
-  "vote.subjectChange":"다음 업데이트 투표 (변경표): {mode}",
-  "vote.bodyChoice":"내 표: {mode} 모드",
-  "vote.bodyChange":"※ 이 메일은 변경표입니다. 이 표를 유효로 하고 이전 표는 무효로 해 주세요.",
-  "vote.bodyComment":"한마디: {text}",
-  "vote.bodyNoComment":"한마디: (작성 안 함)",
-  "vote.bodyMode":"플레이 모드: {mode}",
-  "vote.bodyWeek":"플레이 주차: {week}주차",
-  "vote.bodyVersion":"게임 버전: {version}"
+  "feedback.subject":"《K-pop 엔터테인먼트 회사 시뮬레이터》v6.0 플레이어 피드백"
 });
 /* v6.0 更新公告文案（四語系）：開局公告標題／分類／10 條更新與平衡說明／按鈕（含炎上減壓條目） */
 Object.assign(I18N["zh-TW"], {
@@ -12340,12 +12020,6 @@ function applyStaticI18n(){
   });
   setText('[data-action="open-about"]', "about.title");
   setText('[data-action="open-feedback"]', "footer.feedback");
-  /* 評分入口：已評分時改顯示感謝字樣（本機記錄，不重複騷擾） */
-  const footerRateBtn = q("#footerRateBtn");
-  if (footerRateBtn) footerRateBtn.textContent =
-    ratingDone() ? t("rate.entryDone") : t("footer.rate");
-  /* 投票入口：已投票時改顯示自己的選擇（本機記錄，可重新投票改票） */
-  if (typeof syncVoteFooter === "function") syncVoteFooter();
   document.querySelectorAll('[data-action="open-share"]').forEach(el =>
     i18nSetFirstText(el, t("share.openBtn")));
   syncUiModeUI(); /* 介面模式卡片與切換鈕文案隨語系同步 */
@@ -32990,7 +32664,6 @@ function openGameOver(){
         '<div class="snap-row"><span>負債</span><b>' + fmtWon(GameState.debt) + '</b></div>' +
       '</div><div class="sheet-actions">' +
         '<button class="btn" data-action="load" type="button">讀取存檔</button>' +
-        '<button class="btn" data-action="open-rating" type="button">' + esc(tt("rate.inviteBtn")) + ' ★</button>' +
         '<button class="btn primary" data-action="restart" type="button">重新開局</button></div>');
     return;
   }
@@ -33002,7 +32675,6 @@ function openGameOver(){
       '<div class="snap-row"><span>負債</span><b>' + fmtWon(GameState.debt) + '</b></div>' +
     '</div><div class="sheet-actions">' +
       '<button class="btn" data-action="load" type="button">讀取存檔</button>' +
-      '<button class="btn" data-action="open-rating" type="button">' + esc(tt("rate.inviteBtn")) + ' ★</button>' +
       '<button class="btn primary" data-action="restart" type="button">新建公司</button></div>');
 }
 
@@ -43382,12 +43054,6 @@ function openAnnouncement(){
     '<div class="ann-body">' +
       sec("ann.s1", [1]) + sec("ann.s2", [2, 3, 4, 10]) + sec("ann.s3", [5, 6, 7, 8, 9]) +
     '</div>' +
-    '<div class="rate-invite"><p>' + esc(tt("rate.invite")) + '</p>' +
-      '<button class="btn" data-action="open-rating" type="button">' +
-        esc(tt("rate.inviteBtn")) + ' ★</button></div>' +
-    '<div class="rate-invite"><p>' + esc(tt("vote.invite")) + '</p>' +
-      '<button class="btn" data-action="open-vote" type="button">' +
-        esc(tt("vote.inviteBtn")) + '</button></div>' +
     '<div class="sheet-actions">' +
       '<button class="btn primary" data-action="ann-close" type="button">' + esc(tt("ann.start")) + '</button>' +
     '</div>');
@@ -43434,8 +43100,6 @@ function openFeedback(){
     '</div>' +
     '<div class="sheet-actions">' +
       '<a class="btn primary" href="' + esc(mailHref) + '">' + esc(t("about.mailAuthor")) + '</a>' +
-      '<button class="btn" data-action="open-rating" type="button">' + esc(tt("rate.inviteBtn")) + ' ★</button>' +
-      '<button class="btn" data-action="open-vote" type="button">' + esc(tt("vote.inviteBtn")) + '</button>' +
       '<button class="btn" data-action="copy-author-email" type="button">' + esc(t("about.copyEmail")) + '</button>' +
     '</div>');
 }
@@ -43464,308 +43128,6 @@ async function copyAuthorEmail(btn){
     }
   } else {
     toast("複製失敗，請手動複製：" + AUTHOR_INFO.email);
-  }
-}
-
-/* ---------- 玩家評分（方案 2：遊戲內評分＋一鍵寄信） ----------
-   - 五星點選＋可選一句話心得；送出組預填 mailto 信件（收件人為作者信箱，
-     主旨含星等，內文含星等／心得／模式／週數／版本，不含存檔與個資）。
-   - 另備「複製評分內容」：寄不出時可貼到其他管道傳給作者。
-   - 評過分後以 localStorage 本機記錄，頁尾入口改顯示感謝字樣、不再騷擾；
-     仍可從玩家回饋／評分入口再次評分。純 UI／外部開啟，不寫入 GameState、
-     不經任何帳本，不影響 CEO／經紀人／shadow 任何數值。 */
-const RATING_DONE_KEY = "kpop_rating_done_v1";
-const ratingDraft = { stars:0, comment:"" };
-function ratingDone(){
-  try { return localStorage.getItem(RATING_DONE_KEY) === "1"; }
-  catch (e) { return false; } /* 儲存不可用時視為未評分，不阻擋流程 */
-}
-function markRatingDone(){
-  try { localStorage.setItem(RATING_DONE_KEY, "1"); } catch (e) {}
-  syncRatingFooter();
-}
-function syncRatingFooter(){
-  const btn = document.getElementById("footerRateBtn");
-  if (btn) btn.textContent = ratingDone() ? tt("rate.entryDone") : tt("footer.rate");
-}
-function ratingStarsGlyph(n){
-  n = Math.max(0, Math.min(5, Math.floor(Number(n) || 0)));
-  return "★".repeat(n) + "☆".repeat(5 - n);
-}
-/* 信件附帶的基本資訊：目前模式（CEO／經紀人／私生飯）與遊玩週數；
-   尚未開局時只附版本，不讀取任何存檔內容。 */
-function ratingContext(){
-  const started = !!(typeof GameState !== "undefined" && GameState &&
-    GameState.companyCreated);
-  return {
-    started,
-    mode: started ? roleTitleOf(GameState) : tt("rate.notStarted"),
-    week: started ? Math.max(1, Math.floor(Number(GameState.week) || 1)) : 0
-  };
-}
-function buildRatingMail(){
-  const n = ratingDraft.stars;
-  const ctx = ratingContext();
-  const comment = String(ratingDraft.comment || "").trim();
-  const lines = [
-    tt("rate.bodyStars", { stars:ratingStarsGlyph(n), n }),
-    comment ? tt("rate.bodyComment", { text:comment })
-      : tt("rate.bodyNoComment"),
-    tt("rate.bodyMode", { mode:ctx.mode })
-  ];
-  if (ctx.started) lines.push(tt("rate.bodyWeek", { week:ctx.week }));
-  lines.push(tt("rate.bodyVersion", { version:APP_VERSION }));
-  return {
-    subject: tt("rate.subject", { stars:ratingStarsGlyph(n), n }),
-    body: lines.join("\n")
-  };
-}
-function openRating(){
-  const ctx = ratingContext();
-  const starBtn = n =>
-    '<button class="rate-star' + (ratingDraft.stars >= n ? " on" : "") +
-    '" data-action="rate-star" data-n="' + n + '" type="button" role="radio"' +
-    ' aria-checked="' + (ratingDraft.stars === n) + '"' +
-    ' aria-label="' + esc(tt("rate.starAria", { n })) + '">★</button>';
-  openSheet(sheetHead(esc(tt("rate.title")), esc(tt("rate.sub"))) +
-    (ratingDone() ? '<p class="rate-again">' + esc(tt("rate.againNote")) + '</p>' : "") +
-    '<div class="rate-stars" role="radiogroup" aria-label="' +
-      esc(tt("rate.pick")) + '">' + [1, 2, 3, 4, 5].map(starBtn).join("") + '</div>' +
-    '<p class="rate-score" id="rateScore">' +
-      (ratingDraft.stars ? esc(tt("rate.scoreText", { n:ratingDraft.stars }))
-        : esc(tt("rate.pick"))) + '</p>' +
-    '<label class="rate-label" for="rateComment">' +
-      esc(tt("rate.commentLabel")) + '</label>' +
-    '<textarea class="rate-input" id="rateComment" rows="2" maxlength="120"' +
-      ' placeholder="' + esc(tt("rate.commentPh")) + '">' +
-      esc(ratingDraft.comment || "") + '</textarea>' +
-    '<div class="detail-list rate-info">' +
-      '<div class="snap-row"><span>' + esc(tt("rate.infoMode")) +
-        '</span><b>' + esc(ctx.mode) + '</b></div>' +
-      (ctx.started
-        ? '<div class="snap-row"><span>' + esc(tt("rate.infoWeek")) +
-          '</span><b>' + esc(tt("rate.weekText", { week:ctx.week })) + '</b></div>'
-        : "") +
-      '<div class="snap-row"><span>' + esc(tt("rate.infoVersion")) +
-        '</span><b>' + esc(APP_VERSION) + '</b></div>' +
-    '</div>' +
-    '<p class="rate-note">' + esc(tt("rate.infoNote")) + '</p>' +
-    '<div class="rate-invite"><p>' + esc(tt("vote.fromRate")) + '</p>' +
-      '<button class="btn" data-action="open-vote" type="button">' +
-        esc(tt("vote.inviteBtn")) + '</button></div>' +
-    '<div class="sheet-actions">' +
-      '<button class="btn primary" data-action="rate-send" type="button">' +
-        esc(tt("rate.send")) + '</button>' +
-      '<button class="btn" data-action="rate-copy" type="button">' +
-        esc(tt("rate.copy")) + '</button>' +
-      '<button class="btn" data-action="close-sheet" type="button">' +
-        esc(tt("common.close")) + '</button>' +
-    '</div>');
-  const ta = document.getElementById("rateComment");
-  if (ta) ta.addEventListener("input", () => { ratingDraft.comment = ta.value; });
-}
-/* 點星星：原地更新星色與分數標籤（不重渲染彈窗，避免心得輸入遺失），
-   被點的星星播放一次彈跳回饋動畫。 */
-function pickRatingStar(n, btn){
-  n = Math.max(1, Math.min(5, Math.floor(Number(n) || 0)));
-  if (!n) return;
-  ratingDraft.stars = n;
-  document.querySelectorAll(".rate-star").forEach(el => {
-    const v = Number(el.dataset.n) || 0;
-    el.classList.toggle("on", v <= n);
-    el.setAttribute("aria-checked", v === n ? "true" : "false");
-    el.classList.remove("pop");
-  });
-  if (btn){ void btn.offsetWidth; btn.classList.add("pop"); }
-  const score = document.getElementById("rateScore");
-  if (score) score.textContent = tt("rate.scoreText", { n });
-}
-function openRatingThanks(){
-  openSheet(sheetHead(esc(tt("rate.thanksTitle")), esc(tt("rate.thanksSub"))) +
-    '<div class="rate-thanks-stars" aria-hidden="true">' +
-      esc(ratingStarsGlyph(ratingDraft.stars)) + '</div>' +
-    '<div class="sheet-actions">' +
-      '<button class="btn primary" data-action="close-sheet" type="button">' +
-        esc(tt("common.close")) + '</button>' +
-    '</div>');
-}
-function sendRating(){
-  if (ratingDraft.stars < 1){ toast(tt("rate.needStars"), true); return; }
-  const mail = buildRatingMail();
-  markRatingDone();
-  const href = "mailto:" + AUTHOR_INFO.email +
-    "?subject=" + encodeURIComponent(mail.subject) +
-    "&body=" + encodeURIComponent(mail.body);
-  const a = document.createElement("a");
-  a.href = href;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  toast(tt("rate.mailOpened"), true);
-  openRatingThanks();
-}
-async function copyRating(){
-  if (ratingDraft.stars < 1){ toast(tt("rate.needStars"), true); return; }
-  const mail = buildRatingMail();
-  const ok = await copyTextToClipboard(mail.subject + "\n\n" + mail.body);
-  if (ok){
-    markRatingDone();
-    toast(tt("rate.copied"), true);
-    openRatingThanks();
-  } else {
-    toast(tt("rate.copyFail"), true);
-  }
-}
-
-/* ---------- 下次更新模式投票（比照評分方案 2：寄信收集統計） ----------
-   - 三個候選模式（練習生／偶像藝人／製作人）由玩家點選一項，可加一句話
-     拉票／建議（可留空）；送出組預填 mailto 信件（收件人為作者信箱，
-     主旨固定格式含所選模式，方便信箱篩選統計；內文含所選模式、一句話、
-     玩家模式與週數／版本，不含存檔與個資），另備「複製投票內容」。
-   - 票數由作者在信箱彙整統計，遊戲內不顯示任何全體百分比。
-   - 本機以 localStorage 記住玩家自己的選擇，頁尾入口改顯示
-     「已投票：○○模式」；可重新投票改選，再寄一封並註明改票，
-     以最新一封為準。純 UI／外部開啟，不寫入 GameState、不經任何帳本，
-     不影響 CEO／經紀人／shadow 任何數值。 */
-const VOTE_DONE_KEY = "kpop_next_mode_vote_v1";
-const VOTE_OPTIONS = [
-  { id:"trainee", nameKey:"vote.o1.name", descKey:"vote.o1.desc" },
-  { id:"idol", nameKey:"vote.o2.name", descKey:"vote.o2.desc" },
-  { id:"producer", nameKey:"vote.o3.name", descKey:"vote.o3.desc" }
-];
-const voteDraft = { choice:"", comment:"" };
-function voteStoredChoice(){
-  try {
-    const v = localStorage.getItem(VOTE_DONE_KEY) || "";
-    return VOTE_OPTIONS.some(o => o.id === v) ? v : "";
-  } catch (e) { return ""; } /* 儲存不可用時視為未投票，不阻擋流程 */
-}
-function markVoteDone(id){
-  try { localStorage.setItem(VOTE_DONE_KEY, id); } catch (e) {}
-  syncVoteFooter();
-}
-function voteOptionOf(id){
-  return VOTE_OPTIONS.find(o => o.id === id) || null;
-}
-function voteOptionName(id){
-  const o = voteOptionOf(id);
-  return o ? tt(o.nameKey) : "";
-}
-function syncVoteFooter(){
-  const btn = document.getElementById("footerVoteBtn");
-  if (!btn) return;
-  const prev = voteStoredChoice();
-  btn.textContent = prev
-    ? tt("vote.entryDone", { mode:voteOptionName(prev) })
-    : tt("vote.entry");
-}
-function buildVoteMail(isChange){
-  const modeName = voteOptionName(voteDraft.choice);
-  const ctx = ratingContext();
-  const comment = String(voteDraft.comment || "").trim();
-  const lines = [ tt("vote.bodyChoice", { mode:modeName }) ];
-  if (isChange) lines.push(tt("vote.bodyChange"));
-  lines.push(comment ? tt("vote.bodyComment", { text:comment })
-    : tt("vote.bodyNoComment"));
-  lines.push(tt("vote.bodyMode", { mode:ctx.mode }));
-  if (ctx.started) lines.push(tt("vote.bodyWeek", { week:ctx.week }));
-  lines.push(tt("vote.bodyVersion", { version:APP_VERSION }));
-  return {
-    subject: tt(isChange ? "vote.subjectChange" : "vote.subject",
-      { mode:modeName }),
-    body: lines.join("\n")
-  };
-}
-function openVote(){
-  const prev = voteStoredChoice();
-  if (!voteDraft.choice) voteDraft.choice = prev;
-  const ctx = ratingContext();
-  const card = o =>
-    '<button class="vote-card" data-action="vote-pick" data-id="' + o.id +
-    '" type="button" aria-pressed="' + (voteDraft.choice === o.id) + '">' +
-    '<b>' + esc(tt(o.nameKey)) + '</b><span>' + esc(tt(o.descKey)) +
-    '</span></button>';
-  openSheet(sheetHead(esc(tt("vote.title")), esc(tt("vote.sub"))) +
-    (prev ? '<p class="rate-again">' +
-      esc(tt("vote.againNote", { mode:voteOptionName(prev) })) + '</p>' : "") +
-    '<div class="vote-cards" role="group" aria-label="' +
-      esc(tt("vote.pick")) + '">' + VOTE_OPTIONS.map(card).join("") + '</div>' +
-    '<label class="rate-label" for="voteComment">' +
-      esc(tt("vote.commentLabel")) + '</label>' +
-    '<textarea class="rate-input" id="voteComment" rows="2" maxlength="120"' +
-      ' placeholder="' + esc(tt("vote.commentPh")) + '">' +
-      esc(voteDraft.comment || "") + '</textarea>' +
-    '<div class="detail-list rate-info">' +
-      '<div class="snap-row"><span>' + esc(tt("rate.infoMode")) +
-        '</span><b>' + esc(ctx.mode) + '</b></div>' +
-      (ctx.started
-        ? '<div class="snap-row"><span>' + esc(tt("rate.infoWeek")) +
-          '</span><b>' + esc(tt("rate.weekText", { week:ctx.week })) + '</b></div>'
-        : "") +
-      '<div class="snap-row"><span>' + esc(tt("rate.infoVersion")) +
-        '</span><b>' + esc(APP_VERSION) + '</b></div>' +
-    '</div>' +
-    '<p class="rate-note">' + esc(tt("vote.tallyNote")) + '</p>' +
-    '<div class="sheet-actions">' +
-      '<button class="btn primary" data-action="vote-send" type="button">' +
-        esc(tt("vote.send")) + '</button>' +
-      '<button class="btn" data-action="vote-copy" type="button">' +
-        esc(tt("vote.copy")) + '</button>' +
-      '<button class="btn" data-action="close-sheet" type="button">' +
-        esc(tt("common.close")) + '</button>' +
-    '</div>');
-  const ta = document.getElementById("voteComment");
-  if (ta) ta.addEventListener("input", () => { voteDraft.comment = ta.value; });
-}
-/* 點選模式卡：原地切換高亮（不重渲染彈窗，避免一句話輸入遺失） */
-function pickVoteOption(id){
-  if (!voteOptionOf(id)) return;
-  voteDraft.choice = id;
-  document.querySelectorAll(".vote-card").forEach(el => {
-    el.setAttribute("aria-pressed",
-      el.dataset.id === id ? "true" : "false");
-  });
-}
-function openVoteThanks(isChange){
-  openSheet(sheetHead(esc(tt("vote.thanksTitle")),
-      esc(tt(isChange ? "vote.thanksSubChange" : "vote.thanksSub",
-        { mode:voteOptionName(voteDraft.choice) }))) +
-    '<div class="sheet-actions">' +
-      '<button class="btn primary" data-action="close-sheet" type="button">' +
-        esc(tt("common.close")) + '</button>' +
-    '</div>');
-}
-function sendVote(){
-  if (!voteOptionOf(voteDraft.choice)){
-    toast(tt("vote.needPick"), true); return;
-  }
-  const isChange = !!voteStoredChoice();
-  const mail = buildVoteMail(isChange);
-  markVoteDone(voteDraft.choice);
-  const href = "mailto:" + AUTHOR_INFO.email +
-    "?subject=" + encodeURIComponent(mail.subject) +
-    "&body=" + encodeURIComponent(mail.body);
-  const a = document.createElement("a");
-  a.href = href;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  toast(tt("vote.mailOpened"), true);
-  openVoteThanks(isChange);
-}
-async function copyVote(){
-  if (!voteOptionOf(voteDraft.choice)){
-    toast(tt("vote.needPick"), true); return;
-  }
-  const isChange = !!voteStoredChoice();
-  const mail = buildVoteMail(isChange);
-  const ok = await copyTextToClipboard(mail.subject + "\n\n" + mail.body);
-  if (ok){
-    markVoteDone(voteDraft.choice);
-    toast(tt("vote.copied"), true);
-    openVoteThanks(isChange);
-  } else {
-    toast(tt("vote.copyFail"), true);
   }
 }
 
@@ -46160,8 +45522,6 @@ function openExitResult(){
         esc(t("exit.restart")) + '</button>' +
       '<button class="btn" data-action="exit-to-intro" type="button">' +
         esc(t("exit.backToIntro")) + '</button>' +
-      '<button class="btn" data-action="open-rating" type="button">' +
-        esc(t("rate.inviteBtn")) + ' ★</button>' +
       '<button class="btn" data-action="close-sheet" type="button">' +
         esc(tt("common.close")) + '</button>' +
     '</div></div>');
@@ -52683,8 +52043,6 @@ const CEO_READONLY_ALLOW_ACTIONS = [
   "filter","gender-filter","debut-sub","chart-show",
   "group-chart-filter","ach-filter","ach-toggle","inv-toggle","toggle-details",
   "open-ranking","open-share","open-about","open-feedback",
-  "open-rating","rate-star","rate-send","rate-copy",
-  "open-vote","vote-pick","vote-send","vote-copy",
   "copy-author-email","save","load","more","set-locale",
   "toggle-ui-mode","set-ui-mode","advance-slot","advance-day",
   "dorm-open","dorm-add-open","dorm-add-confirm","dorm-add-back",
@@ -53681,8 +53039,6 @@ function renderShadowPanel(){
           esc(tt("shadow.ending.restart")) + '</button>' +
         '<button class="btn" data-action="shadow-to-gate" type="button">' +
           esc(tt("shadow.ending.toMenu")) + '</button>' +
-        '<button class="btn" data-action="open-rating" type="button">' +
-          esc(tt("rate.inviteBtn")) + ' ★</button>' +
       '</div></div>';
   }
   /* Part 4：主動收尾區（未結局時：金盆洗手／反向爆料）。
@@ -55502,14 +54858,6 @@ document.addEventListener("click", e => {
     case "ann-open": openAnnouncement(); break;
     case "ann-close": closeSheet(); break;
     case "open-feedback": openFeedback(); break;
-    case "open-rating": openRating(); break;
-    case "rate-star": pickRatingStar(Number(btn.dataset.n) || 0, btn); break;
-    case "rate-send": sendRating(); break;
-    case "rate-copy": copyRating(); break;
-    case "open-vote": openVote(); break;
-    case "vote-pick": pickVoteOption(btn.dataset.id); break;
-    case "vote-send": sendVote(); break;
-    case "vote-copy": copyVote(); break;
     case "copy-author-email": copyAuthorEmail(btn); break;
     case "submit-comeback": {
       const group = ui.comeback.groupId ? groupById(ui.comeback.groupId) : null;
