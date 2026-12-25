@@ -1323,6 +1323,27 @@
   .ann-fix-item b{font-size:14px;line-height:1.45}
   .ann-fix-item span{font-size:13px;line-height:1.6;opacity:.88}
   .ann-xmas-banner{margin:0 0 12px;padding:10px 14px;border-radius:12px;text-align:center;font-weight:900;letter-spacing:.05em;color:#f5d67b;background:linear-gradient(120deg,#14532d,#7f1d2e);border:1px solid rgba(212,175,55,.55)}
+  /* ---------- 2026-12-25 緊急維護鎖定（獨立外層；台北時間 2026-12-25 22:00 後自動失效） ---------- */
+  .maint-overlay{display:none;position:fixed;inset:0;z-index:500;align-items:center;justify-content:center;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),0px));background:linear-gradient(165deg,#0b3d24 0%,#123f27 42%,#4a0f1d 100%);color:#fdf6e3;overflow:hidden}
+  .maint-overlay.on{display:flex}
+  html.maint-early-lock .maint-overlay{display:flex}
+  body.maint-locked{overflow:hidden}
+  .maint-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .maint-snow i{position:absolute;top:-5vh;color:#fff;font-style:normal;line-height:1;text-shadow:0 0 6px rgba(255,255,255,.55);animation:xmas-fall linear infinite;will-change:transform}
+  .maint-card{position:relative;width:min(430px,100%);text-align:center;padding:30px 24px 26px;border-radius:20px;background:rgba(10,26,18,.72);border:1px solid rgba(212,175,55,.65);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(212,175,55,.15)}
+  .maint-tree{font-size:40px;line-height:1}
+  .maint-title{margin:12px 0 6px;font-size:30px;font-weight:900;letter-spacing:.12em;color:#f5d67b}
+  .maint-window{margin:0 0 10px;font-size:15px;font-weight:800;color:#ffd9a0}
+  .maint-desc{margin:0;font-size:14px;line-height:1.75;color:#f3ead2}
+  .maint-count{margin:18px 0 4px;font-size:19px;font-weight:900;color:#fff}
+  .maint-backup-btn{margin-top:16px;background:linear-gradient(120deg,#14532d,#1d6a3c);color:#fff;border:1px solid rgba(212,175,55,.7);font-weight:800}
+  .maint-backup-done{margin:10px 0 0;font-size:12.5px;color:#ffd9a0}
+  .maint-off{display:none!important}
+  .maint-banner{display:flex;align-items:center;gap:10px;padding:9px 14px;background:linear-gradient(120deg,#14532d,#7f1d2e);color:#fdf6e3;font-size:13px;font-weight:700;line-height:1.5;border-bottom:1px solid rgba(212,175,55,.55)}
+  .maint-banner span{flex:1}
+  .maint-banner-close{flex:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;width:28px;height:28px;font-size:13px;cursor:pointer;line-height:1}
+  .maint-notice-body{font-size:14px;line-height:1.8;margin:2px 0 4px}
+  @media (prefers-reduced-motion:reduce){.maint-snow{display:none}}
   /* ---------- v7.0 聖誕節裝飾（純裝飾：不改三模式主題色與任何邏輯） ---------- */
   :root{--xmas-green:#14532d;--xmas-red:#7f1d2e;--xmas-gold:#d4af37}
   body.gate-open .gate-card{border-color:color-mix(in srgb,var(--xmas-gold) 55%,var(--line));background:linear-gradient(160deg,rgba(20,83,45,.30),var(--surface) 46%,rgba(127,29,46,.22));box-shadow:var(--shadow),0 0 34px rgba(212,175,55,.18)}
@@ -2669,6 +2690,26 @@
 (function(){var m=null;try{m=localStorage.getItem("kpop_ceo_ui_mode");}catch(e){}
 if(m!=="mobile"&&m!=="desktop")m=window.innerWidth<=768?"mobile":"desktop";
 document.body.dataset.uiMode=m;})();</script>
+<script>/* 2026-12-25 緊急維護先行判定（台北時間 UTC+8，以 Date.now() 對 UTC 換算，
+   不受裝置時區影響）：鎖定期間先蓋住畫面避免閃爍，主邏輯在頁尾維護模組。
+   測試注入：開啟前設定 window.__MAINT_TIME_OFFSET_MS__ 可平移判定時間。 */
+(function(){var S=Date.UTC(2026,11,25,6,0,0),E=Date.UTC(2026,11,25,14,0,0);
+var n=Date.now()+(Number(window.__MAINT_TIME_OFFSET_MS__)||0);
+window.__MAINT_PHASE__=n>=E?"expired":(n>=S?"locked":"notice");
+if(n>=S&&n<E){window.__MAINT_LOCKED__=true;document.documentElement.classList.add("maint-early-lock");}})();</script>
+
+<div class="maint-overlay" id="maintOverlay" data-no-i18n role="alertdialog" aria-modal="true" aria-labelledby="maintTitle">
+  <div class="maint-snow" id="maintSnow" aria-hidden="true"></div>
+  <div class="maint-card">
+    <div class="maint-tree" aria-hidden="true">🎄</div>
+    <h1 class="maint-title" id="maintTitle">維護中</h1>
+    <p class="maint-window" id="maintWindow">維護時間：今天 14:00～22:00（台北時間）</p>
+    <p class="maint-desc" id="maintDesc">目前正在進行維護，22:00 準時重新開放。維護期間無法進入遊戲；若遇到任何問題，請透過「玩家回饋」告訴我們。</p>
+    <div class="maint-count" id="maintCount"></div>
+    <button class="btn maint-backup-btn maint-off" id="maintBackupBtn" type="button">備份存檔</button>
+    <p class="maint-backup-done maint-off" id="maintBackupDone"></p>
+  </div>
+</div>
 
 <section class="company-gate" id="companyGate" aria-labelledby="gateTitle">
   <div class="gate-card">
@@ -2737,6 +2778,11 @@ document.body.dataset.uiMode=m;})();</script>
 </section>
 
 <div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
+
+<div class="maint-banner maint-off" id="maintBanner" data-no-i18n role="note">
+  <span id="maintBannerText"></span>
+  <button class="maint-banner-close" id="maintBannerClose" type="button" aria-label="關閉">✕</button>
+</div>
 
 <header class="topbar">
   <div class="top-inner">
@@ -47167,6 +47213,8 @@ function classifySaveError(e){
 /* 統一寫入：序列化 → 寫主槽 → 讀回驗證 → 上一份輪替備份槽。
    回傳 { ok, reason }，reason: quota | blocked | verify | serialize */
 function writeSaveToStorage(){
+  /* 2026-12-25 維護鎖定期間：不寫入／不清除任何存檔資料（讀取與備份下載不受影響） */
+  if (window.__MAINT_LOCKED__) return { ok:true, bytes:0, maintSkipped:true };
   let payload;
   try {
     payload = JSON.stringify({ savedAt: Date.now(),
@@ -56091,7 +56139,10 @@ function bootGame(){
   }
   /* v7.0 更新公告：本版第一次開啟（新玩家與舊存檔玩家相同）先顯示公告，
      關閉後記為已看過，之後可於「關於」重看；不影響存檔還原與進度 */
-  if (!announcementSeen()) openAnnouncement();
+  if (window.__MAINT_NOTICE_PENDING__){
+    /* 維護預告期：先顯示維護公告，關閉後由維護模組補開更新公告／倒閉攔截 */
+  }
+  else if (!announcementSeen()) openAnnouncement();
   else if (bootDebtBankrupt) openGameOver();
   initXmasSnow();
   /* 離開頁面／切到背景時補一次自動存檔，降低進度遺失窗口 */
@@ -58684,11 +58735,303 @@ document.addEventListener("keydown", e => {
   else start();
 })();
 
+/* ============================================================
+   2026-12-25 緊急維護鎖定（作者指示・獨立外層，不改任何玩法／存檔邏輯）
+   - 時段：2026-12-25 14:00～22:00（台北時間 UTC+8）。判定一律以
+     Date.now() 與 UTC 時刻常數比對，不受玩家裝置時區影響。
+   - 14:00 前（預告期）：照常開局，先顯示維護公告彈窗（關閉後補開
+     本版更新公告），遊戲內頂部另有可關閉預告條；遊戲照常可玩。
+   - 14:00～22:00（維護中）：不開局、不還原、不寫入／不清除存檔，
+     只顯示全屏維護畫面＋倒數；唯一例外是「備份存檔」按鈕（裝置上
+     有存檔時出現，只讀出既有存檔下載，不寫入任何資料）。
+   - 停留期間每 15 秒重判：14:00 整自動鎖定、22:00 整自動解除
+     （解除時才完成開局，存檔還原如常、進度原樣接續），不需重整。
+   - 22:00 後機制自動失效，當作不存在，不殘留任何影響。
+   - 測試注入：開啟前設定 window.__MAINT_TIME_OFFSET_MS__（毫秒），
+     或開啟後呼叫 window.__maintSetOffset(ms)，可平移判定時間實測。
+   ============================================================ */
+Object.assign(I18N["zh-TW"], {
+  "maint.title":"維護中",
+  "maint.window":"維護時間：今天 14:00～22:00（台北時間）",
+  "maint.desc":"目前正在進行維護，22:00 準時重新開放。維護期間無法進入遊戲；若遇到任何問題，請透過「玩家回饋」告訴我們。",
+  "maint.countHM":"距離重新開放還剩 {h} 小時 {m} 分鐘",
+  "maint.countM":"距離重新開放還剩 {m} 分鐘",
+  "maint.countSoon":"即將重新開放",
+  "maint.backup":"備份存檔",
+  "maint.backupDone":"備份檔案已開始下載。",
+  "maint.noticeTitle":"維護公告",
+  "maint.noticeBody":"今天 14:00～22:00（台北時間）遊戲將暫停進行維護，期間無法進入遊戲，22:00 準時重新開放，造成不便敬請見諒。",
+  "maint.noticeOk":"知道了",
+  "maint.banner":"今天 14:00～22:00（台北時間）將進行維護，期間無法進入遊戲，22:00 準時重新開放。"
+});
+Object.assign(I18N["zh-CN"], {
+  "maint.title":"维护中",
+  "maint.window":"维护时间：今天 14:00～22:00（台北时间）",
+  "maint.desc":"目前正在进行维护，22:00 准时重新开放。维护期间无法进入游戏；若遇到任何问题，请通过“玩家反馈”告诉我们。",
+  "maint.countHM":"距离重新开放还剩 {h} 小时 {m} 分钟",
+  "maint.countM":"距离重新开放还剩 {m} 分钟",
+  "maint.countSoon":"即将重新开放",
+  "maint.backup":"备份存档",
+  "maint.backupDone":"备份文件已开始下载。",
+  "maint.noticeTitle":"维护公告",
+  "maint.noticeBody":"今天 14:00～22:00（台北时间）游戏将暂停进行维护，期间无法进入游戏，22:00 准时重新开放，造成不便敬请谅解。",
+  "maint.noticeOk":"知道了",
+  "maint.banner":"今天 14:00～22:00（台北时间）将进行维护，期间无法进入游戏，22:00 准时重新开放。"
+});
+Object.assign(I18N["ja-JP"], {
+  "maint.title":"メンテナンス中",
+  "maint.window":"メンテナンス時間：本日 14:00～22:00（台北時間）",
+  "maint.desc":"現在メンテナンス中です。22:00 に再開します。メンテナンス中はゲームに入れません。何か問題がありましたら、「プレイヤーフィードバック」からお知らせください。",
+  "maint.countHM":"再開まであと {h} 時間 {m} 分",
+  "maint.countM":"再開まであと {m} 分",
+  "maint.countSoon":"まもなく再開します",
+  "maint.backup":"セーブデータをバックアップ",
+  "maint.backupDone":"バックアップファイルのダウンロードを開始しました。",
+  "maint.noticeTitle":"メンテナンスのお知らせ",
+  "maint.noticeBody":"本日 14:00～22:00（台北時間）はメンテナンスのためゲームを一時停止します。この間はゲームに入れません。22:00 に再開します。ご不便をおかけしますが、ご了承ください。",
+  "maint.noticeOk":"OK",
+  "maint.banner":"本日 14:00～22:00（台北時間）はメンテナンスのためプレイできません。22:00 に再開します。"
+});
+Object.assign(I18N["ko-KR"], {
+  "maint.title":"점검 중",
+  "maint.window":"점검 시간: 오늘 14:00~22:00 (타이베이 시간)",
+  "maint.desc":"현재 점검 중이며 22:00에 다시 열립니다. 점검 중에는 게임에 접속할 수 없습니다. 문제가 있으면 '플레이어 피드백'으로 알려 주세요.",
+  "maint.countHM":"재개까지 {h}시간 {m}분 남았습니다",
+  "maint.countM":"재개까지 {m}분 남았습니다",
+  "maint.countSoon":"곧 다시 열립니다",
+  "maint.backup":"세이브 백업",
+  "maint.backupDone":"백업 파일 다운로드를 시작했습니다.",
+  "maint.noticeTitle":"점검 안내",
+  "maint.noticeBody":"오늘 14:00~22:00 (타이베이 시간) 점검으로 게임이 일시 중단됩니다. 이 시간에는 게임에 접속할 수 없으며 22:00에 다시 열립니다. 불편을 드려 죄송합니다.",
+  "maint.noticeOk":"확인",
+  "maint.banner":"오늘 14:00~22:00 (타이베이 시간) 점검으로 접속할 수 없습니다. 22:00에 다시 열립니다."
+});
+const MAINT_START_MS = Date.UTC(2026, 11, 25, 6, 0, 0);  /* 台北 2026-12-25 14:00 */
+const MAINT_END_MS = Date.UTC(2026, 11, 25, 14, 0, 0);   /* 台北 2026-12-25 22:00 */
+let maintBootedGame = false;
+let maintIsLocked = false;
+let maintBannerDismissed = false;
+let maintWatcherOn = false;
+function maintNowMs(){
+  return Date.now() + (Number(window.__MAINT_TIME_OFFSET_MS__) || 0);
+}
+function maintPhase(){
+  const n = maintNowMs();
+  if (n >= MAINT_END_MS) return "expired";
+  if (n >= MAINT_START_MS) return "locked";
+  return "notice";
+}
+/* 只讀窺視既有存檔（主槽優先、備份槽備援）：供維護畫面判斷顯示語言
+   與是否有存檔可備份；全程不寫入、不更動任何存檔資料。 */
+function maintPeekSaveState(){
+  const raws = [storageGet(SAVE_KEY), storageGet(SAVE_BACKUP_KEY)];
+  for (const raw of raws){
+    if (!raw) continue;
+    try {
+      const parsed = JSON.parse(raw);
+      const st = parsed && (parsed.state || parsed);
+      if (st && typeof st === "object") return st;
+    } catch (e) {}
+  }
+  return null;
+}
+function maintUpdateCountdown(){
+  const el = document.getElementById("maintCount");
+  if (!el) return;
+  const rem = MAINT_END_MS - maintNowMs();
+  if (rem <= 0){ el.textContent = tt("maint.countSoon"); return; }
+  const h = Math.floor(rem / 3600000);
+  const m = Math.floor((rem % 3600000) / 60000);
+  el.textContent = rem < 60000 ? tt("maint.countSoon")
+    : h > 0 ? tt("maint.countHM", { h:h, m:m }) : tt("maint.countM", { m:m });
+}
+function maintFillLockTexts(){
+  const set = (id, key) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = tt(key);
+  };
+  set("maintTitle", "maint.title");
+  set("maintWindow", "maint.window");
+  set("maintDesc", "maint.desc");
+  const bb = document.getElementById("maintBackupBtn");
+  if (bb) bb.textContent = tt("maint.backup");
+  maintUpdateCountdown();
+}
+function maintBuildSnow(){
+  const layer = document.getElementById("maintSnow");
+  if (!layer || layer.childElementCount) return;
+  if (window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const count = window.innerWidth <= 768 ? 12 : 20;
+  let html = "";
+  for (let i = 0; i < count; i++){
+    const left = (Math.random() * 96).toFixed(2);
+    const size = Math.round(9 + Math.random() * 10);
+    const dur = (11 + Math.random() * 10).toFixed(1);
+    const delay = (-Math.random() * 20).toFixed(1);
+    const sway = Math.round(-30 + Math.random() * 60);
+    const op = (0.4 + Math.random() * 0.5).toFixed(2);
+    html += '<i style="left:' + left + '%;font-size:' + size +
+      'px;opacity:' + op + ';animation-duration:' + dur +
+      's;animation-delay:' + delay + 's;--sway:' + sway + 'px">❄</i>';
+  }
+  layer.innerHTML = html;
+}
+function maintShowLock(){
+  maintIsLocked = true;
+  window.__MAINT_LOCKED__ = true;
+  document.documentElement.classList.remove("maint-early-lock");
+  document.body.classList.add("maint-locked");
+  const st = maintPeekSaveState();
+  const bb = document.getElementById("maintBackupBtn");
+  if (bb) bb.classList.toggle("maint-off", !(st && st.companyCreated));
+  const done = document.getElementById("maintBackupDone");
+  if (done) done.classList.add("maint-off");
+  maintBuildSnow();
+  maintFillLockTexts();
+  const ov = document.getElementById("maintOverlay");
+  if (ov) ov.classList.add("on");
+  maintHideBanner();
+}
+function maintHideLock(){
+  maintIsLocked = false;
+  window.__MAINT_LOCKED__ = false;
+  document.documentElement.classList.remove("maint-early-lock");
+  document.body.classList.remove("maint-locked");
+  const ov = document.getElementById("maintOverlay");
+  if (ov) ov.classList.remove("on");
+}
+function maintUnlock(){
+  maintHideLock();
+  if (!maintBootedGame){
+    maintBootedGame = true;
+    bootGame(); /* 22:00 解除後才完成開局：存檔還原如常，進度原樣接續 */
+  }
+}
+function maintShowBanner(){
+  if (maintBannerDismissed || maintPhase() !== "notice") return;
+  const tx = document.getElementById("maintBannerText");
+  if (tx) tx.textContent = tt("maint.banner");
+  const b = document.getElementById("maintBanner");
+  if (b) b.classList.remove("maint-off");
+}
+function maintHideBanner(){
+  const b = document.getElementById("maintBanner");
+  if (b) b.classList.add("maint-off");
+}
+function maintOpenNotice(){
+  openSheet(
+    '<div class="sheet-head"><div><h3>' + esc(tt("maint.noticeTitle")) + '</h3></div></div>' +
+    '<div class="ann-xmas-banner" data-no-i18n aria-hidden="true">🎄 Merry Christmas ❄</div>' +
+    '<div class="ann-body"><p class="maint-notice-body">' + esc(tt("maint.noticeBody")) + '</p></div>' +
+    '<div class="sheet-actions"><button class="btn primary" id="maintNoticeOk" type="button">' +
+      esc(tt("maint.noticeOk")) + '</button></div>');
+  const btn = document.getElementById("maintNoticeOk");
+  if (btn) btn.addEventListener("click", () => {
+    closeSheet();
+    /* 維護公告關閉後，補上原開局流程：未看過本版更新公告先看公告，
+       否則若存檔已達倒閉門檻則補開倒閉畫面（與 bootGame 原順序一致） */
+    if (!announcementSeen()) openAnnouncement();
+    else if (GameState && GameState.companyCreated && !GameState.gameOver &&
+             typeof checkDebtCeiling === "function" &&
+             checkDebtCeiling({ open:false })) openGameOver();
+  });
+}
+/* 維護畫面唯一開放功能：把裝置上的既有存檔讀出、下載成備份檔案。
+   格式與遊戲內「備份存檔」完全相同；全程只讀，不寫入任何資料。 */
+function maintDownloadBackup(){
+  const st = maintPeekSaveState();
+  if (!st || !st.companyCreated) return;
+  const text = JSON.stringify({ game:"kpop-ceo-sim", kind:BACKUP_FORMAT,
+    formatVersion:BACKUP_FORMAT_VERSION, appVersion:APP_VERSION,
+    exportedAt:new Date().toISOString(), state:st });
+  try {
+    const blob = new Blob([text], { type:"text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const d = new Date();
+    a.href = url;
+    a.download = "kpop-sim-backup-" + d.getFullYear() +
+      String(d.getMonth() + 1).padStart(2, "0") +
+      String(d.getDate()).padStart(2, "0") + "-week" +
+      Math.max(1, Math.floor(Number(st.week) || 1)) + ".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    const done = document.getElementById("maintBackupDone");
+    if (done){ done.textContent = tt("maint.backupDone"); done.classList.remove("maint-off"); }
+  } catch (e) {}
+}
+function maintCheck(){
+  const ph = maintPhase();
+  window.__MAINT_PHASE__ = ph;
+  if (ph === "locked"){
+    if (!maintIsLocked) maintShowLock();
+    else maintUpdateCountdown();
+  } else if (ph === "expired"){
+    if (maintIsLocked) maintUnlock();
+    maintHideBanner();
+  } else if (!maintBootedGame){
+    /* 開啟時在鎖定期、時間被調回預告期：比照預告期流程補行開局 */
+    maintHideLock();
+    window.__MAINT_NOTICE_PENDING__ = true;
+    maintBootedGame = true;
+    bootGame();
+    window.__MAINT_NOTICE_PENDING__ = false;
+    maintOpenNotice();
+    maintShowBanner();
+  } else {
+    maintShowBanner();
+  }
+}
+function maintStartWatcher(){
+  if (maintWatcherOn) return;
+  maintWatcherOn = true;
+  setInterval(maintCheck, 15000); /* 停留期間每 15 秒重判（規格：每分鐘檢查一次以內） */
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") maintCheck();
+  });
+  const bb = document.getElementById("maintBackupBtn");
+  if (bb) bb.addEventListener("click", maintDownloadBackup);
+  const bc = document.getElementById("maintBannerClose");
+  if (bc) bc.addEventListener("click", () => {
+    maintBannerDismissed = true; /* 本次開啟期間關閉後不再重跳 */
+    maintHideBanner();
+  });
+}
+function maintBoot(){
+  const ph = maintPhase();
+  window.__MAINT_PHASE__ = ph;
+  if (ph === "expired"){ maintBootedGame = true; bootGame(); return; }
+  maintStartWatcher();
+  if (ph === "locked"){
+    /* 維護中開啟：不開局、不還原、不寫入存檔；僅以存檔內語言設定
+       （只讀）顯示維護畫面 */
+    const st = maintPeekSaveState();
+    if (st && st.locale){
+      try { GameState.locale = normalizeLocale(st.locale); } catch (e) {}
+    }
+    maintShowLock();
+    return;
+  }
+  /* 預告期：照常開局，先看維護公告，頂部顯示可關閉預告條 */
+  window.__MAINT_NOTICE_PENDING__ = true;
+  maintBootedGame = true;
+  bootGame();
+  window.__MAINT_NOTICE_PENDING__ = false;
+  maintOpenNotice();
+  maintShowBanner();
+}
+/* 測試／稽核注入：動態平移判定時間並立即重判 */
+window.__maintSetOffset = function (ms){
+  window.__MAINT_TIME_OFFSET_MS__ = Number(ms) || 0;
+  maintCheck();
+};
+
 gfInit();
 $("#footerVersion").textContent = AUTHOR_INFO.version;
 startI18nObserver();
 initUiMode();
-bootGame();
+maintBoot();
 gfBootDone = true; /* 開局載入完成後才允許里程碑特效演出 */
 </script>
 </body>
